@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Interview Preparation Tool</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #10b981;
+            --success-color: #059669;
+            --warning-color: #f59e0b;
+            --danger-color: #dc2626;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --border-color: #e5e7eb;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--bg-light);
+        }
+
+        .header {
+            background: var(--gradient);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .progress-bar {
+            background: white;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            background: var(--bg-light);
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .step.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .step.completed {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+        }
+
+        .sidebar {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            height: fit-content;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 2rem;
+        }
+
+        .nav-item {
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-item:hover {
+            background: var(--bg-light);
+        }
+
+        .nav-item.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .nav-item.completed {
+            border-color: var(--success-color);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .content-area {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            min-height: 600px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .question-bank {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .question-category {
+            background: var(--bg-light);
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+
+        .question-category h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .question-list {
+            list-style: none;
+        }
+
+        .question-item {
+            background: white;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--border-color);
+        }
+
+        .question-item:hover {
+            transform: translateX(5px);
+            border-left-color: var(--primary-color);
+        }
+
+        .question-item.selected {
+            border-left-color: var(--success-color);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .answer-workspace {
+            background: var(--bg-light);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .star-method {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .star-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            border: 2px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .star-card:hover {
+            border-color: var(--primary-color);
+        }
+
+        .star-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .star-card textarea {
+            width: 100%;
+            min-height: 100px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            padding: 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #e0f2fe 0%, #b3e5fc 100%);
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .tip-box h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--bg-light);
+            color: var(--text-dark);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border-color);
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #047857;
+        }
+
+        .btn-danger {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: flex-end;
+        }
+
+        .mock-interview {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .interview-question {
+            background: var(--gradient);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .interview-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .timer-display {
+            background: var(--text-dark);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+
+        .feedback-section {
+            background: var(--bg-light);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .rating-scale {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            margin: 1rem 0;
+        }
+
+        .rating-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+            background: white;
+            color: var(--text-dark);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .rating-btn:hover,
+        .rating-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .progress-tracker {
+            background: white;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .progress-item:last-child {
+            border-bottom: none;
+        }
+
+        .progress-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-completed {
+            background: rgba(5, 150, 105, 0.2);
+            color: var(--success-color);
+        }
+
+        .status-in-progress {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning-color);
+        }
+
+        .status-pending {
+            background: rgba(107, 114, 128, 0.2);
+            color: var(--text-light);
+        }
+
+        .export-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .export-card {
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .export-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .export-card .icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                order: 2;
+            }
+
+            .question-bank {
+                grid-template-columns: 1fr;
+            }
+
+            .star-method {
+                grid-template-columns: 1fr;
+            }
+
+            .progress-steps {
+                justify-content: center;
+            }
+
+            .step {
+                font-size: 0.8rem;
+                padding: 0.3rem 0.8rem;
+            }
+
+            .interview-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .question-filter {
+            margin-bottom: 1rem;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .filter-tab {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-tab.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .preparation-summary {
+            background: var(--bg-light);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .summary-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid var(--border-color);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>💼 IT Interview Preparation Tool</h1>
+        <p>Master technical questions, behavioral responses, and the STAR method for IT interviews</p>
+    </div>
+
+    <div class="container">
+        <div class="progress-bar">
+            <div class="progress-steps">
+                <div class="step active" data-step="0">🎯 Question Bank</div>
+                <div class="step" data-step="1">📝 Answer Prep</div>
+                <div class="step" data-step="2">⭐ STAR Method</div>
+                <div class="step" data-step="3">🎤 Mock Interview</div>
+                <div class="step" data-step="4">📊 Feedback</div>
+                <div class="step" data-step="5">📄 Export</div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <h3>Navigation</h3>
+                <div class="nav-item active" data-section="questions">🎯 Question Bank</div>
+                <div class="nav-item" data-section="preparation">📝 Answer Preparation</div>
+                <div class="nav-item" data-section="star">⭐ STAR Method</div>
+                <div class="nav-item" data-section="interview">🎤 Mock Interview</div>
+                <div class="nav-item" data-section="feedback">📊 Feedback & Review</div>
+                <div class="nav-item" data-section="export">📄 Export & Submit</div>
+                
+                <div class="progress-tracker">
+                    <h4>Progress Tracker</h4>
+                    <div class="progress-item">
+                        <span>Technical Questions</span>
+                        <span class="progress-status status-pending" id="tech-status">0/5</span>
+                    </div>
+                    <div class="progress-item">
+                        <span>Behavioral Questions</span>
+                        <span class="progress-status status-pending" id="behavioral-status">0/5</span>
+                    </div>
+                    <div class="progress-item">
+                        <span>STAR Responses</span>
+                        <span class="progress-status status-pending" id="star-status">0/3</span>
+                    </div>
+                    <div class="progress-item">
+                        <span>Mock Interviews</span>
+                        <span class="progress-status status-pending" id="mock-status">0/3</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-area">
+                <!-- Question Bank Section -->
+                <div class="section active" id="questions">
+                    <h2 class="section-title">Question Bank</h2>
+                    
+                    <div class="tip-box">
+                        <h4>📚 Getting Started</h4>
+                        <p>Explore our comprehensive question bank covering technical and behavioral aspects of IT interviews. Select questions that align with your target role and experience level.</p>
+                    </div>
+
+                    <div class="question-filter">
+                        <div class="filter-tabs">
+                            <div class="filter-tab active" data-filter="all">All Questions</div>
+                            <div class="filter-tab" data-filter="technical">Technical</div>
+                            <div class="filter-tab" data-filter="behavioral">Behavioral</div>
+                            <div class="filter-tab" data-filter="general">General IT</div>
+                        </div>
+                    </div>
+
+                    <div class="question-bank">
+                        <div class="question-category">
+                            <h3>💻 Technical Questions</h3>
+                            <ul class="question-list" id="technical-questions">
+                                <li class="question-item" data-type="technical" data-id="tech1">
+                                    What is the difference between HTTP and HTTPS?
+                                </li>
+                                <li class="question-item" data-type="technical" data-id="tech2">
+                                    Explain the concept of polymorphism in Object-Oriented Programming.
+                                </li>
+                                <li class="question-item" data-type="technical" data-id="tech3">
+                                    What is the difference between SQL and NoSQL databases?
+                                </li>
+                                <li class="question-item" data-type="technical" data-id="tech4">
+                                    Explain the OSI model and its seven layers.
+                                </li>
+                                <li class="question-item" data-type="technical" data-id="tech5">
+                                    What is version control and why is Git important?
+                                </li>
+                                <li class="question-item" data-type="technical" data-id="tech6">
+                                    Describe the difference between frontend and backend development.
+                                </li>
+                                <li class="question-item" data-type="technical" data-id="tech7">
+                                    What are APIs and how do they work?
+                                </li>
+                                <li class="question-item" data-type="technical" data-id="tech8">
+                                    Explain cloud computing and its benefits.
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="question-category">
+                            <h3>🎭 Behavioral Questions</h3>
+                            <ul class="question-list" id="behavioral-questions">
+                                <li class="question-item" data-type="behavioral" data-id="behav1">
+                                    Tell me about a time you worked in a team to solve a problem.
+                                </li>
+                                <li class="question-item" data-type="behavioral" data-id="behav2">
+                                    How do you handle tight deadlines?
+                                </li>
+                                <li class="question-item" data-type="behavioral" data-id="behav3">
+                                    Describe a time you had to learn a new technology quickly.
+                                </li>
+                                <li class="question-item" data-type="behavioral" data-id="behav4">
+                                    Tell me about a challenging project you completed.
+                                </li>
+                                <li class="question-item" data-type="behavioral" data-id="behav5">
+                                    How do you handle conflicts with team members?
+                                </li>
+                                <li class="question-item" data-type="behavioral" data-id="behav6">
+                                    Describe a time you made a mistake and how you handled it.
+                                </li>
+                                <li class="question-item" data-type="behavioral" data-id="behav7">
+                                    Tell me about a time you had to troubleshoot a complex IT issue.
+                                </li>
+                                <li class="question-item" data-type="behavioral" data-id="behav8">
+                                    How do you stay updated with new technologies?
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-primary" onclick="nextSection()">Start Preparation →</button>
+                    </div>
+                </div>
+
+                <!-- Answer Preparation Section -->
+                <div class="section" id="preparation">
+                    <h2 class="section-title">Answer Preparation</h2>
+                    
+                    <div class="tip-box">
+                        <h4>💡 Answer Preparation Tips</h4>
+                        <ul>
+                            <li><strong>Technical:</strong> Be clear, concise, and include examples</li>
+                            <li><strong>Behavioral:</strong> Use specific examples from your experience</li>
+                            <li><strong>Structure:</strong> Organize your thoughts logically</li>
+                            <li><strong>Practice:</strong> Rehearse your answers aloud</li>
+                        </ul>
+                    </div>
+
+                    <div class="answer-workspace">
+                        <div class="form-group">
+                            <label for="selectedQuestion">Select Question to Prepare</label>
+                            <select id="selectedQuestion">
+                                <option value="">Choose a question from the bank...</option>
+                            </select>
+                        </div>
+
+                        <div id="answerForm" class="hidden">
+                            <div class="form-group">
+                                <label for="questionType">Question Type</label>
+                                <input type="text" id="questionType" readonly>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="answerText">Your Answer</label>
+                                <textarea id="answerText" placeholder="Write your structured answer here..."></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="thoughtProcess">Thought Process & Reasoning</label>
+                                <textarea id="thoughtProcess" placeholder="Explain your reasoning and approach to this answer..."></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="keyPoints">Key Points to Remember</label>
+                                <textarea id="keyPoints" placeholder="List the most important points to emphasize..."></textarea>
+                            </div>
+
+                            <div class="btn-group">
+                                <button class="btn btn-success" onclick="saveAnswer()">Save Answer</button>
+                                <button class="btn btn-secondary" onclick="clearAnswer()">Clear</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="preparation-summary">
+                        <h4>📊 Preparation Summary</h4>
+                        <div class="summary-stats">
+                            <div class="stat-card">
+                                <div class="stat-number" id="preparedTech">0</div>
+                                <div class="stat-label">Technical</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number" id="preparedBehav">0</div>
+                                <div class="stat-label">Behavioral</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number" id="totalPrepared">0</div>
+                                <div class="stat-label">Total Prepared</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="previousSection()">← Question Bank</button>
+                        <button class="btn btn-primary" onclick="nextSection()">STAR Method →</button>
+                    </div>
+                </div>
+
+                <!-- STAR Method Section -->
+                <div class="section" id="star">
+                    <h2 class="section-title">STAR Method Builder</h2>
+                    
+                    <div class="tip-box">
+                        <h4>⭐ STAR Method Framework</h4>
+                        <p><strong>Situation:</strong> Set the context and background<br>
+                        <strong>Task:</strong> Describe your responsibility<br>
+                        <strong>Action:</strong> Explain what you did<br>
+                        <strong>Result:</strong> Share the outcome and impact</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="starQuestion">Select Behavioral Question for STAR Response</label>
+                        <select id="starQuestion">
+                            <option value="">Choose a behavioral question...</option>
+                        </select>
+                    </div>
+
+                    <div id="starBuilder" class="hidden">
+                        <div class="star-method">
+                            <div class="star-card">
+                                <h4>🎯 Situation</h4>
+                                <p>Describe the context and background of the challenge you faced.</p>
+                                <textarea id="starSituation" placeholder="Set the scene... When and where did this happen?"></textarea>
+                            </div>
+
+                            <div class="star-card">
+                                <h4>📋 Task</h4>
+                                <p>Explain your specific responsibility in that situation.</p>
+                                <textarea id="starTask" placeholder="What was your role? What needed to be accomplished?"></textarea>
+                            </div>
+
+                            <div class="star-card">
+                                <h4>⚡ Action</h4>
+                                <p>Detail the specific steps you took to address the challenge.</p>
+                                <textarea id="starAction" placeholder="What specific actions did you take? How did you approach the problem?"></textarea>
+                            </div>
+
+                            <div class="star-card">
+                                <h4>🏆 Result</h4>
+                                <p>Highlight the outcome, impact, and lessons learned.</p>
+                                <textarea id="starResult" placeholder="What was the outcome? What did you learn? Include metrics if possible."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="btn-group">
+                            <button class="btn btn-success" onclick="saveStarResponse()">Save STAR Response</button>
+                            <button class="btn btn-secondary" onclick="previewStarResponse()">Preview Response</button>
+                            <button class="btn btn-secondary" onclick="clearStarResponse()">Clear</button>
+                        </div>
+                    </div>
+
+                    <div id="starPreview" class="tip-box hidden">
+                        <h4>📄 Your STAR Response</h4>
+                        <div id="starPreviewContent"></div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="previousSection()">← Answer Prep</button>
+                        <button class="btn btn-primary" onclick="nextSection()">Mock Interview →</button>
+                    </div>
+                </div>
+
+                <!-- Mock Interview Section -->
+                <div class="section" id="interview">
+                    <h2 class="section-title">Mock Interview Practice</h2>
+                    
+                    <div class="mock-interview">
+                        <div class="tip-box">
+                            <h4>🎤 Interview Simulation</h4>
+                            <p>Practice your responses in a realistic interview setting. Use the timer to ensure you stay within appropriate time limits.</p>
+                        </div>
+
+                        <div class="interview-question" id="mockQuestion">
+                            Click "Start Interview" to begin your mock interview session
+                        </div>
+
+                        <div class="timer-display" id="responseTimer">00:00</div>
+
+                        <div class="interview-controls">
+                            <button class="btn btn-success" id="startInterview">Start Interview</button>
+                            <button class="btn btn-warning" id="nextQuestion" disabled>Next Question</button>
+                            <button class="btn btn-secondary" id="pauseTimer">Pause Timer</button>
+                            <button class="btn btn-danger" id="endInterview">End Interview</button>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="interviewNotes">Practice Notes</label>
+                            <textarea id="interviewNotes" placeholder="Take notes on your performance, areas for improvement, or key insights..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="previousSection()">← STAR Method</button>
+                        <button class="btn btn-primary" onclick="nextSection()">Get Feedback →</button>
+                    </div>
+                </div>
+
+                <!-- Feedback Section -->
+                <div class="section" id="feedback">
+                    <h2 class="section-title">Feedback & Self-Assessment</h2>
+                    
+                    <div class="feedback-section">
+                        <h3>Self-Assessment</h3>
+                        
+                        <div class="form-group">
+                            <label>Technical Knowledge Confidence</label>
+                            <div class="rating-scale">
+                                <span>Poor</span>
+                                <button class="rating-btn" data-rating="technical" data-value="1">1</button>
+                                <button class="rating-btn" data-rating="technical" data-value="2">2</button>
+                                <button class="rating-btn" data-rating="technical" data-value="3">3</button>
+                                <button class="rating-btn" data-rating="technical" data-value="4">4</button>
+                                <button class="rating-btn" data-rating="technical" data-value="5">5</button>
+                                <span>Excellent</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Communication Clarity</label>
+                            <div class="rating-scale">
+                                <span>Poor</span>
+                                <button class="rating-btn" data-rating="communication" data-value="1">1</button>
+                                <button class="rating-btn" data-rating="communication" data-value="2">2</button>
+                                <button class="rating-btn" data-rating="communication" data-value="3">3</button>
+                                <button class="rating-btn" data-rating="communication" data-value="4">4</button>
+                                <button class="rating-btn" data-rating="communication" data-value="5">5</button>
+                                <span>Excellent</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>STAR Method Application</label>
+                            <div class="rating-scale">
+                                <span>Poor</span>
+                                <button class="rating-btn" data-rating="star" data-value="1">1</button>
+                                <button class="rating-btn" data-rating="star" data-value="2">2</button>
+                                <button class="rating-btn" data-rating="star" data-value="3">3</button>
+                                <button class="rating-btn" data-rating="star" data-value="4">4</button>
+                                <button class="rating-btn" data-rating="star" data-value="5">5</button>
+                                <span>Excellent</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Overall Confidence</label>
+                            <div class="rating-scale">
+                                <span>Poor</span>
+                                <button class="rating-btn" data-rating="confidence" data-value="1">1</button>
+                                <button class="rating-btn" data-rating="confidence" data-value="2">2</button>
+                                <button class="rating-btn" data-rating="confidence" data-value="3">3</button>
+                                <button class="rating-btn" data-rating="confidence" data-value="4">4</button>
+                                <button class="rating-btn" data-rating="confidence" data-value="5">5</button>
+                                <span>Excellent</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="feedback-section">
+                        <h3>Improvement Areas</h3>
+                        
+                        <div class="form-group">
+                            <label for="strengths">Strengths Identified</label>
+                            <textarea id="strengths" placeholder="What did you do well? What are your strongest areas?"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="weaknesses">Areas for Improvement</label>
+                            <textarea id="weaknesses" placeholder="What areas need more work? What would you like to improve?"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="actionPlan">Action Plan</label>
+                            <textarea id="actionPlan" placeholder="What specific steps will you take to improve? Include study plans, practice schedules, etc."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="previousSection()">← Mock Interview</button>
+                        <button class="btn btn-primary" onclick="nextSection()">Export Results →</button>
+                    </div>
+                </div>
+
+                <!-- Export Section -->
+                <div class="section" id="export">
+                    <h2 class="section-title">Export & Submit</h2>
+                    
+                    <div class="tip-box">
+                        <h4>📄 Ready to Submit</h4>
+                        <p>Export your prepared answers, STAR responses, and feedback in professional formats for submission.</p>
+                    </div>
+
+                    <div class="export-options">
+                        <div class="export-card" onclick="exportAnswers()">
+                            <div class="icon">📋</div>
+                            <h4>Technical & Behavioral Answers</h4>
+                            <p>Export all prepared answers with reasoning</p>
+                        </div>
+                        
+                        <div class="export-card" onclick="exportStarResponses()">
+                            <div class="icon">⭐</div>
+                            <h4>STAR Method Responses</h4>
+                            <p>Export formatted STAR responses</p>
+                        </div>
+                        
+                        <div class="export-card" onclick="exportFeedback()">
+                            <div class="icon">📊</div>
+                            <h4>Self-Assessment Report</h4>
+                            <p>Export feedback and improvement plan</p>
+                        </div>
+                        
+                        <div class="export-card" onclick="exportComplete()">
+                            <div class="icon">📄</div>
+                            <h4>Complete Interview Package</h4>
+                            <p>Export everything in one document</p>
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="previousSection()">← Feedback</button>
+                        <button class="btn btn-success" onclick="completePreparation()">🎉 Complete Preparation</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Application state
+        let currentSection = 0;
+        let selectedQuestions = [];
+        let preparedAnswers = {};
+        let starResponses = {};
+        let mockInterviewData = {};
+        let timerInterval;
+        let interviewTimer = 0;
+        let isInterviewActive = false;
+        let currentMockQuestion = 0;
+        let ratings = {};
+
+        const sections = ['questions', 'preparation', 'star', 'interview', 'feedback', 'export'];
+        
+        const questionBank = {
+            technical: [
+                { id: 'tech1', text: 'What is the difference between HTTP and HTTPS?' },
+                { id: 'tech2', text: 'Explain the concept of polymorphism in Object-Oriented Programming.' },
+                { id: 'tech3', text: 'What is the difference between SQL and NoSQL databases?' },
+                { id: 'tech4', text: 'Explain the OSI model and its seven layers.' },
+                { id: 'tech5', text: 'What is version control and why is Git important?' },
+                { id: 'tech6', text: 'Describe the difference between frontend and backend development.' },
+                { id: 'tech7', text: 'What are APIs and how do they work?' },
+                { id: 'tech8', text: 'Explain cloud computing and its benefits.' }
+            ],
+            behavioral: [
+                { id: 'behav1', text: 'Tell me about a time you worked in a team to solve a problem.' },
+                { id: 'behav2', text: 'How do you handle tight deadlines?' },
+                { id: 'behav3', text: 'Describe a time you had to learn a new technology quickly.' },
+                { id: 'behav4', text: 'Tell me about a challenging project you completed.' },
+                { id: 'behav5', text: 'How do you handle conflicts with team members?' },
+                { id: 'behav6', text: 'Describe a time you made a mistake and how you handled it.' },
+                { id: 'behav7', text: 'Tell me about a time you had to troubleshoot a complex IT issue.' },
+                { id: 'behav8', text: 'How do you stay updated with new technologies?' }
+            ]
+        };
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            setupEventListeners();
+            populateQuestionSelectors();
+            updateProgressTrackers();
+        });
+
+        function setupEventListeners() {
+            // Navigation listeners
+            document.querySelectorAll('.nav-item').forEach((item, index) => {
+                item.addEventListener('click', () => navigateToSection(index));
+            });
+
+            // Question selection listeners
+            document.querySelectorAll('.question-item').forEach(item => {
+                item.addEventListener('click', () => selectQuestion(item));
+            });
+
+            // Filter listeners
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.addEventListener('click', () => filterQuestions(tab.dataset.filter));
+            });
+
+            // Form listeners
+            document.getElementById('selectedQuestion').addEventListener('change', showAnswerForm);
+            document.getElementById('starQuestion').addEventListener('change', showStarBuilder);
+
+            // Mock interview listeners
+            document.getElementById('startInterview').addEventListener('click', startMockInterview);
+            document.getElementById('nextQuestion').addEventListener('click', nextMockQuestion);
+            document.getElementById('pauseTimer').addEventListener('click', pauseInterviewTimer);
+            document.getElementById('endInterview').addEventListener('click', endMockInterview);
+
+            // Rating listeners
+            document.querySelectorAll('.rating-btn').forEach(btn => {
+                btn.addEventListener('click', () => setRating(btn));
+            });
+        }
+
+        function navigateToSection(index) {
+            if (index < 0 || index >= sections.length) return;
+
+            // Hide current section
+            document.querySelectorAll('.section').forEach(section => section.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+
+            // Show target section
+            document.getElementById(sections[index]).classList.add('active');
+            document.querySelectorAll('.nav-item')[index].classList.add('active');
+
+            currentSection = index;
+            updateProgress();
+        }
+
+        function nextSection() {
+            if (currentSection < sections.length - 1) {
+                markSectionCompleted(currentSection);
+                navigateToSection(currentSection + 1);
+            }
+        }
+
+        function previousSection() {
+            if (currentSection > 0) {
+                navigateToSection(currentSection - 1);
+            }
+        }
+
+        function markSectionCompleted(sectionIndex) {
+            const navItem = document.querySelectorAll('.nav-item')[sectionIndex];
+            const step = document.querySelectorAll('.step')[sectionIndex];
+            
+            navItem.classList.add('completed');
+            step.classList.add('completed');
+        }
+
+        function updateProgress() {
+            // Update step indicators
+            document.querySelectorAll('.step').forEach((step, index) => {
+                step.classList.remove('active');
+                if (index === currentSection) {
+                    step.classList.add('active');
+                }
+            });
+        }
+
+        function selectQuestion(item) {
+            item.classList.toggle('selected');
+            const questionId = item.dataset.id;
+            
+            if (selectedQuestions.includes(questionId)) {
+                selectedQuestions = selectedQuestions.filter(id => id !== questionId);
+            } else {
+                selectedQuestions.push(questionId);
+            }
+            
+            updateProgressTrackers();
+        }
+
+        function filterQuestions(filter) {
+            document.querySelectorAll('.filter-tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelector(`[data-filter="${filter}"]`).classList.add('active');
+
+            const questions = document.querySelectorAll('.question-item');
+            questions.forEach(question => {
+                if (filter === 'all' || question.dataset.type === filter) {
+                    question.style.display = 'block';
+                } else {
+                    question.style.display = 'none';
+                }
+            });
+        }
+
+        function populateQuestionSelectors() {
+            const answerSelect = document.getElementById('selectedQuestion');
+            const starSelect = document.getElementById('starQuestion');
+            
+            // Populate answer preparation selector
+            [...questionBank.technical, ...questionBank.behavioral].forEach(q => {
+                const option = document.createElement('option');
+                option.value = q.id;
+                option.textContent = q.text;
+                answerSelect.appendChild(option);
+            });
+
+            // Populate STAR selector with behavioral questions only
+            questionBank.behavioral.forEach(q => {
+                const option = document.createElement('option');
+                option.value = q.id;
+                option.textContent = q.text;
+                starSelect.appendChild(option);
+            });
+        }
+
+        function showAnswerForm() {
+            const questionId = document.getElementById('selectedQuestion').value;
+            if (questionId) {
+                document.getElementById('answerForm').classList.remove('hidden');
+                
+                const questionType = questionId.startsWith('tech') ? 'Technical' : 'Behavioral';
+                document.getElementById('questionType').value = questionType;
+                
+                // Load existing answer if available
+                if (preparedAnswers[questionId]) {
+                    const answer = preparedAnswers[questionId];
+                    document.getElementById('answerText').value = answer.text || '';
+                    document.getElementById('thoughtProcess').value = answer.process || '';
+                    document.getElementById('keyPoints').value = answer.points || '';
+                }
+            } else {
+                document.getElementById('answerForm').classList.add('hidden');
+            }
+        }
+
+        function showStarBuilder() {
+            const questionId = document.getElementById('starQuestion').value;
+            if (questionId) {
+                document.getElementById('starBuilder').classList.remove('hidden');
+                
+                // Load existing STAR response if available
+                if (starResponses[questionId]) {
+                    const star = starResponses[questionId];
+                    document.getElementById('starSituation').value = star.situation || '';
+                    document.getElementById('starTask').value = star.task || '';
+                    document.getElementById('starAction').value = star.action || '';
+                    document.getElementById('starResult').value = star.result || '';
+                }
+            } else {
+                document.getElementById('starBuilder').classList.add('hidden');
+            }
+        }
+
+        function saveAnswer() {
+            const questionId = document.getElementById('selectedQuestion').value;
+            if (!questionId) return;
+
+            preparedAnswers[questionId] = {
+                text: document.getElementById('answerText').value,
+                process: document.getElementById('thoughtProcess').value,
+                points: document.getElementById('keyPoints').value,
+                timestamp: new Date().toISOString()
+            };
+
+            updateProgressTrackers();
+            updatePreparationSummary();
+            
+            alert('Answer saved successfully!');
+        }
+
+        function clearAnswer() {
+            document.getElementById('answerText').value = '';
+            document.getElementById('thoughtProcess').value = '';
+            document.getElementById('keyPoints').value = '';
+        }
+
+        function saveStarResponse() {
+            const questionId = document.getElementById('starQuestion').value;
+            if (!questionId) return;
+
+            starResponses[questionId] = {
+                situation: document.getElementById('starSituation').value,
+                task: document.getElementById('starTask').value,
+                action: document.getElementById('starAction').value,
+                result: document.getElementById('starResult').value,
+                timestamp: new Date().toISOString()
+            };
+
+            updateProgressTrackers();
+            alert('STAR response saved successfully!');
+        }
+
+        function previewStarResponse() {
+            const questionId = document.getElementById('starQuestion').value;
+            if (!questionId) return;
+
+            const situation = document.getElementById('starSituation').value;
+            const task = document.getElementById('starTask').value;
+            const action = document.getElementById('starAction').value;
+            const result = document.getElementById('starResult').value;
+
+            if (!situation || !task || !action || !result) {
+                alert('Please fill in all STAR components before previewing.');
+                return;
+            }
+
+            const question = questionBank.behavioral.find(q => q.id === questionId).text;
+            const preview = `
+                <p><strong>Question:</strong> ${question}</p>
+                <p><strong>Situation:</strong> ${situation}</p>
+                <p><strong>Task:</strong> ${task}</p>
+                <p><strong>Action:</strong> ${action}</p>
+                <p><strong>Result:</strong> ${result}</p>
+            `;
+
+            document.getElementById('starPreviewContent').innerHTML = preview;
+            document.getElementById('starPreview').classList.remove('hidden');
+        }
+
+        function clearStarResponse() {
+            document.getElementById('starSituation').value = '';
+            document.getElementById('starTask').value = '';
+            document.getElementById('starAction').value = '';
+            document.getElementById('starResult').value = '';
+            document.getElementById('starPreview').classList.add('hidden');
+        }
+
+        function startMockInterview() {
+            isInterviewActive = true;
+            currentMockQuestion = 0;
+            interviewTimer = 0;
+            
+            showNextMockQuestion();
+            startInterviewTimer();
+            
+            document.getElementById('startInterview').disabled = true;
+            document.getElementById('nextQuestion').disabled = false;
+        }
+
+        function showNextMockQuestion() {
+            const allQuestions = [...questionBank.technical, ...questionBank.behavioral];
+            const randomIndex = Math.floor(Math.random() * allQuestions.length);
+            const question = allQuestions[randomIndex];
+            
+            document.getElementById('mockQuestion').textContent = question.text;
+            interviewTimer = 0;
+            updateTimerDisplay();
+        }
+
+        function nextMockQuestion() {
+            currentMockQuestion++;
+            if (currentMockQuestion < 10) { // Limit to 10 questions per session
+                showNextMockQuestion();
+            } else {
+                endMockInterview();
+            }
+        }
+
+        function startInterviewTimer() {
+            timerInterval = setInterval(() => {
+                if (isInterviewActive) {
+                    interviewTimer++;
+                    updateTimerDisplay();
+                }
+            }, 1000);
+        }
+
+        function pauseInterviewTimer() {
+            isInterviewActive = !isInterviewActive;
+            document.getElementById('pauseTimer').textContent = isInterviewActive ? 'Pause Timer' : 'Resume Timer';
+        }
+
+        function endMockInterview() {
+            isInterviewActive = false;
+            clearInterval(timerInterval);
+            
+            document.getElementById('startInterview').disabled = false;
+            document.getElementById('nextQuestion').disabled = true;
+            document.getElementById('mockQuestion').textContent = 'Interview session completed! Review your notes and start a new session when ready.';
+            
+            updateProgressTrackers();
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(interviewTimer / 60);
+            const seconds = interviewTimer % 60;
+            document.getElementById('responseTimer').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function setRating(btn) {
+            const category = btn.dataset.rating;
+            const value = btn.dataset.value;
+            
+            // Remove active class from all buttons in this category
+            document.querySelectorAll(`[data-rating="${category}"]`).forEach(b => b.classList.remove('active'));
+            
+            // Add active class to clicked button and all previous ones
+            for (let i = 1; i <= value; i++) {
+                document.querySelector(`[data-rating="${category}"][data-value="${i}"]`).classList.add('active');
+            }
+            
+            ratings[category] = value;
+        }
+
+        function updateProgressTrackers() {
+            // Count technical answers
+            const techCount = Object.keys(preparedAnswers).filter(id => id.startsWith('tech')).length;
+            document.getElementById('tech-status').textContent = `${techCount}/5`;
+            document.getElementById('tech-status').className = `progress-status ${techCount >= 5 ? 'status-completed' : techCount > 0 ? 'status-in-progress' : 'status-pending'}`;
+
+            // Count behavioral answers
+            const behavCount = Object.keys(preparedAnswers).filter(id => id.startsWith('behav')).length;
+            document.getElementById('behavioral-status').textContent = `${behavCount}/5`;
+            document.getElementById('behavioral-status').className = `progress-status ${behavCount >= 5 ? 'status-completed' : behavCount > 0 ? 'status-in-progress' : 'status-pending'}`;
+
+            // Count STAR responses
+            const starCount = Object.keys(starResponses).length;
+            document.getElementById('star-status').textContent = `${starCount}/3`;
+            document.getElementById('star-status').className = `progress-status ${starCount >= 3 ? 'status-completed' : starCount > 0 ? 'status-in-progress' : 'status-pending'}`;
+
+            // Mock interview count (placeholder)
+            document.getElementById('mock-status').textContent = `${currentMockQuestion}/3`;
+        }
+
+        function updatePreparationSummary() {
+            const techCount = Object.keys(preparedAnswers).filter(id => id.startsWith('tech')).length;
+            const behavCount = Object.keys(preparedAnswers).filter(id => id.startsWith('behav')).length;
+            
+            document.getElementById('preparedTech').textContent = techCount;
+            document.getElementById('preparedBehav').textContent = behavCount;
+            document.getElementById('totalPrepared').textContent = techCount + behavCount;
+        }
+
+        function exportAnswers() {
+            const content = generateAnswersDocument();
+            downloadTextFile('interview-answers.txt', content);
+        }
+
+        function exportStarResponses() {
+            const content = generateStarDocument();
+            downloadTextFile('star-responses.txt', content);
+        }
+
+        function exportFeedback() {
+            const content = generateFeedbackDocument();
+            downloadTextFile('interview-feedback.txt', content);
+        }
+
+        function exportComplete() {
+            const content = generateCompleteDocument();
+            downloadTextFile('complete-interview-preparation.txt', content);
+        }
+
+        function generateAnswersDocument() {
+            let content = `IT INTERVIEW PREPARATION - ANSWERS DOCUMENT\n`;
+            content += `Generated: ${new Date().toLocaleDateString()}\n\n`;
+            
+            content += `TECHNICAL QUESTIONS & ANSWERS\n`;
+            content += `===============================\n\n`;
+            
+            Object.entries(preparedAnswers).forEach(([id, answer]) => {
+                if (id.startsWith('tech')) {
+                    const question = questionBank.technical.find(q => q.id === id);
+                    content += `Question: ${question.text}\n\n`;
+                    content += `Answer: ${answer.text}\n\n`;
+                    content += `Thought Process: ${answer.process}\n\n`;
+                    content += `Key Points: ${answer.points}\n\n`;
+                    content += `---\n\n`;
+                }
+            });
+            
+            content += `BEHAVIORAL QUESTIONS & ANSWERS\n`;
+            content += `==============================\n\n`;
+            
+            Object.entries(preparedAnswers).forEach(([id, answer]) => {
+                if (id.startsWith('behav')) {
+                    const question = questionBank.behavioral.find(q => q.id === id);
+                    content += `Question: ${question.text}\n\n`;
+                    content += `Answer: ${answer.text}\n\n`;
+                    content += `Thought Process: ${answer.process}\n\n`;
+                    content += `Key Points: ${answer.points}\n\n`;
+                    content += `---\n\n`;
+                }
+            });
+            
+            return content;
+        }
+
+        function generateStarDocument() {
+            let content = `STAR METHOD RESPONSES\n`;
+            content += `=====================\n\n`;
+            
+            Object.entries(starResponses).forEach(([id, star]) => {
+                const question = questionBank.behavioral.find(q => q.id === id);
+                content += `Question: ${question.text}\n\n`;
+                content += `SITUATION: ${star.situation}\n\n`;
+                content += `TASK: ${star.task}\n\n`;
+                content += `ACTION: ${star.action}\n\n`;
+                content += `RESULT: ${star.result}\n\n`;
+                content += `---\n\n`;
+            });
+            
+            return content;
+        }
+
+        function generateFeedbackDocument() {
+            let content = `INTERVIEW PREPARATION FEEDBACK\n`;
+            content += `==============================\n\n`;
+            
+            content += `SELF-ASSESSMENT RATINGS:\n`;
+            content += `Technical Knowledge: ${ratings.technical || 'Not rated'}/5\n`;
+            content += `Communication Clarity: ${ratings.communication || 'Not rated'}/5\n`;
+            content += `STAR Method Application: ${ratings.star || 'Not rated'}/5\n`;
+            content += `Overall Confidence: ${ratings.confidence || 'Not rated'}/5\n\n`;
+            
+            content += `STRENGTHS:\n${document.getElementById('strengths').value}\n\n`;
+            content += `AREAS FOR IMPROVEMENT:\n${document.getElementById('weaknesses').value}\n\n`;
+            content += `ACTION PLAN:\n${document.getElementById('actionPlan').value}\n\n`;
+            
+            return content;
+        }
+
+        function generateCompleteDocument() {
+            return generateAnswersDocument() + '\n\n' + generateStarDocument() + '\n\n' + generateFeedbackDocument();
+        }
+
+        function downloadTextFile(filename, content) {
+            const element = document.createElement('a');
+            element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(content));
+            element.setAttribute('download', filename);
+            element.style.display = 'none';
+            document.body.appendChild(element);
+            element.click();
+            document.body.removeChild(element);
+        }
+
+        function completePreparation() {
+            alert('🎉 Congratulations! Your IT interview preparation is complete. You have:\n\n✅ Reviewed the question bank\n✅ Prepared structured answers\n✅ Created STAR method responses\n✅ Practiced with mock interviews\n✅ Collected feedback\n✅ Exported your materials\n\nYou\'re now ready to ace your IT interviews!');
+        }
+    </script>
+</body>
+</html>
